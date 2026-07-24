@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  height: 100%;
+}
+
+body {
+  height: 100vh !important;
+}
+
+/* @import url("../src/assets/fonts/649d7ca1f5c7aa41f51eb483_satoshi-variable.ttf");
+
+body {
+  font-family: "Satoshi Variable, sans-serif";
+} */

@@ -52,60 +52,31 @@ const Products = () => {
           transition={{ ease: [0.76, 0, 0.24, 1], duration: 0.6 }}
           className="absolute w-[32rem] h-[23rem] bg-white left-[44%] overflow-hidden"
         >
-          <motion.div
-            animate={{ y: -pos + "rem", opacity: 1 }}
-            className="w-full h-full"
-            transition={{ ease: [0.76, 0, 0.24, 1], duration: 0.5 }}
-            initial={{ opacity: 0 }}
-          >
-            <video width="32rem" height="23rem" controls>
-              <source
-                src="../assets/webflow-education-promo.mp4"
-                type="video/mp4"
-              />
-              Your browser does not support the video tag.
-            </video>
-          </motion.div>
-          <motion.div
-            animate={{ y: -pos + "rem" }}
-            className="w-full h-full"
-            transition={{ ease: [0.76, 0, 0.24, 1], duration: 0.5 }}
-          >
-            <video width="32rem" height="23rem" controls>
-              <source
-                src="../assets/webflow-education-promo.mp4"
-                type="video/mp4"
-              />
-              Your browser does not support the video tag.
-            </video>
-          </motion.div>
-          <motion.div
-            animate={{ y: -pos + "rem" }}
-            className="w-full h-full"
-            transition={{ ease: [0.76, 0, 0.24, 1], duration: 0.5 }}
-          >
-            {" "}
-            <video width="32rem" height="23rem" controls>
-              <source
-                src="../assets/webflow-education-promo.mp4"
-                type="video/mp4"
-              />
-              Your browser does not support the video tag.
-            </video>
-          </motion.div>
-          <motion.div
-            animate={{ y: -pos + "rem" }}
-            className="w-full h-full"
-            transition={{ ease: [0.76, 0, 0.24, 1], duration: 0.5 }}
-          >
-            <video width="32rem" height="23rem" controls>
-              <source
-                src="../assets/webflow-education-promo.mp4"
-                type="video/mp4"
-              />
-              Your browser does not support the video tag.
-            </video>
-          </motion.div>
+          {[
+            "https://videos.pexels.com/video-files/38697718/16438461_3840_2160_60fps.mp4",
+            "https://videos.pexels.com/video-files/16058046/16058046-hd_1920_1080_30fps.mp4",
+            "https://videos.pexels.com/video-files/32386529/13814863_3840_2160_100fps.mp4",
+            "https://videos.pexels.com/video-files/13866430/13866430-uhd_3840_2160_30fps.mp4",
+          ].map((src, idx) => (
+            <motion.div
+              key={idx}
+              animate={{ y: -pos + "rem", ...(idx === 0 ? { opacity: 1 } : {}) }}
+              className="w-full h-full"
+              transition={{ ease: [0.76, 0, 0.24, 1], duration: 0.5 }}
+              {...(idx === 0 ? { initial: { opacity: 0 } } : {})}
+            >
+              <video
+                className="w-full h-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+              >
+                <source src={src} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </div>
